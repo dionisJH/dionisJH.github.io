@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti, Mi Amor ❤️</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="container">
+        <!-- Instrucción inicial -->
+        <div class="instruction">
+            <p>Haz clic en el sobre para abrir tu carta de amor 💌</p>
+        </div>
+
+        <!-- Sobre animado -->
+        <div class="envelope" id="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body">
+                <div class="heart-seal">❤️</div>
+            </div>
+        </div>
+
+        <!-- Carta que sale del sobre -->
+        <div class="letter" id="letter">
+            <div class="letter-content">
+                <h1>Para Mi Amor 💕</h1>
+
+                <!-- Sección de fotos - Slideshow -->
+                <div class="slideshow-container">
+                    <div class="slideshow-hint">
+                        <p>Use las flechas ← → del teclado para cambiar de foto</p>
+                    </div>
+
+                    <div id="imagen1" class="slide active">
+                        <img src="primerafoto.jpg" alt="Nuestra primera foto juntos">
+                        <p class="photo-caption">Nuestro primer momento 💕</p>
+                    </div>
+
+                    <div id="imagen2" class="slide">
+                        <img src="segundafoto.jpg" alt="Nuestra foto 2">
+                        <p class="photo-caption">Juntos siempre 💖</p>
+                    </div>
+
+                    <div id="imagen3" class="slide">
+                        <img src="tercerafoto.jpg" alt="Nuestra foto 3">
+                        <p class="photo-caption">Tu sonrisa 😊</p>
+                    </div>
+
+                    <div id="imagen4" class="slide">
+                        <img src="cuartafoto.jpg" alt="Nuestra foto 4">
+                        <p class="photo-caption">Nuestro amor ❤️</p>
+                    </div>
+
+                    <!-- Indicadores de posición -->
+                    <div class="slide-indicators">
+                        <span class="indicator active"></span>
+                        <span class="indicator"></span>
+                        <span class="indicator"></span>
+                        <span class="indicator"></span>
+                    </div>
+
+                    <!-- Contador de fotos -->
+                    <div class="slide-counter">
+                        <span id="current-slide">1</span> / <span id="total-slides">4</span>
+                    </div>
+                </div>
+
+                <!-- Mensaje romántico -->
+                <div class="message">
+                    <p class="intro">En este día especial...</p>
+
+                    <p class="main-text" id="texto1">
+                        <b>"Mi refugio y mi destino"</b>
+                        "Hoy no es solo un 14 de febrero más en el calendario; para mí, es la oportunidad de
+                        recordarte que mi mundo es un lugar mucho más hermoso desde que tú caminas en él. A veces me
+                        detengo a mirarte y me pregunto qué hice bien para que la vida me permitiera coincidir
+                        contigo, con tu luz y con esa forma tan tuya de ver el mundo.
+
+                        Eres el silencio que me da paz en medio del ruido y la fuerza que me empuja cuando mis
+                        propios pasos se cansan. Amarte no es solo un sentimiento, es la decisión más bonita que
+                        tomo cada mañana al despertar. Contigo, los días grises se llenan de matices y las metas
+                        parecen más cercanas, porque sé que al final del camino siempre estás tú, con tu mano lista
+                        para sostener la mía.
+                    </p>
+
+                    <p class="main-text" id="texto2">
+                        Gracias por ser mi refugio, por creer en mis sueños incluso antes de que yo mismo lo haga, y por
+                        enseñarme que el amor no se trata de perfección, sino de caminar juntos, de crecer y de
+                        elegirnos una y otra vez. Eres mi presente favorito y el único futuro que quiero escribir.
+
+                        Feliz día del amor, mi vida. Te amo con toda mi alma."
+                    </p>
+
+                    <p class="signature">
+                        Con todo mi amor,<br>
+                        <span class="name">Dionis Castro </span>
+                    </p>
+                </div>
+
+                <!-- Decoración final -->
+                <div class="final-hearts">
+                    <span>💕</span>
+                    <span>💖</span>
+                    <span>💗</span>
+                    <span>💕</span>
+                    <span>💖</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Corazones flotantes -->
+        <div class="floating-hearts" id="hearts">
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+        </div>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const letter = document.getElementById('letter');
+        const hearts = document.getElementById('hearts');
+
+
+
+
+
+
+
+        const instruction = document.querySelector('.instruction');
+
+        envelope.addEventListener('click', function () {
+            envelope.classList.add('open');
+            instruction.style.opacity = '0';
+            instruction.style.pointerEvents = 'none';
+
+            setTimeout(() => {
+                letter.classList.add('show');
+                hearts.classList.add('animate');
+            }, 800);
+        });
+
+        // Slideshow functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const indicators = document.querySelectorAll('.indicator');
+        const totalSlides = slides.length;
+        const currentSlideSpan = document.getElementById('current-slide');
+
+        function showSlide(index) {
+            // Asegurar que el índice esté dentro del rango
+            if (index >= totalSlides) {
+                currentSlide = 0;
+            } else if (index < 0) {
+                currentSlide = totalSlides - 1;
+            } else {
+                currentSlide = index;
+            }
+
+            // Actualizar slides
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === currentSlide) {
+                    slide.classList.add('active');
+                }
+            });
+
+            // Actualizar indicadores
+            indicators.forEach((indicator, i) => {
+                indicator.classList.remove('active');
+                if (i === currentSlide) {
+                    indicator.classList.add('active');
+                }
+            });
+
+            // Actualizar contador
+            currentSlideSpan.textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Navegación con teclado
+        document.addEventListener('keydown', function (event) {
+            // Solo funciona si la carta ya está abierta
+            if (!letter.classList.contains('show')) return;
+
+            switch (event.key) {
+                case 'ArrowRight':
+                case 'ArrowDown':
+                    nextSlide();
+                    break;
+                case 'ArrowLeft':
+                case 'ArrowUp':
+                    prevSlide();
+                    break;
+                case ' ': // Barra espaciadora
+                    nextSlide();
+                    event.preventDefault(); // Evitar scroll
+                    break;
+            }
+        });
+
+        // Click en indicadores para ir a slide específico
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+    </script>
+</body>
+
+</html>
